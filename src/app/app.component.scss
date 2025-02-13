@@ -1,0 +1,99 @@
+$main-green: #74C365;
+
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  padding: 10px 20px;
+  color: $main-green;
+  width: 100%;
+}
+
+.header > div {
+  display: flex;
+  justify-content: center;
+}
+
+.logo-container {
+  flex: 0 0 40%; /* 40% от левого края */
+  display: flex;
+  justify-content: center;
+}
+
+.search-container {
+  flex: 0 0 20%; /* 20% ширины для поиска */
+  display: flex;
+  justify-content: center;
+}
+
+.auth-container {
+  flex: 0 0 40%; /* 40% от правого края */
+  display: flex;
+  justify-content: center;
+}
+
+.search input {
+  padding: 5px;
+  border: 1px solid $main-green;
+  border-radius: 5px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.auth {
+  display: flex;
+  gap: 10px;
+}
+
+a {
+  color: $main-green;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #333;
+}
+
+.bottom-menu {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+  background-color: white;
+  position: relative;
+  border-bottom: 2px solid #e0e0e0; /* Тонкая полоса снизу */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Легкая тень */
+}
+
+.menu-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  width: 20%; /* 100% - 40% слева - 40% справа */
+  justify-content: center;
+}
+
+.menu-item {
+  font-weight: bold;
+  color: $main-green;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  padding: 5px;
+}
+
+.menu-item:hover {
+  color: #90ee90;
+}
+
+
+
