@@ -2,10 +2,11 @@ import {Component, OnInit} from '@angular/core';
 import 'swiper/swiper-bundle.css';
 import Swiper from 'swiper';
 import {Navigation, Pagination} from 'swiper/modules';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
