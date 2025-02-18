@@ -1,6 +1,6 @@
 <header class="header">
   <div class="logo-container">
-    <div class="logo">CANFORCAN</div>
+    <div class="logo" (click)="logout()">CANFORCAN</div>
   </div>
   <div class="search-container">
     <div class="search">
@@ -9,8 +9,10 @@
   </div>
   <div class="auth-container">
     <div class="auth">
-      <a href="#">Anmelden</a>
-      <a href="/register">Registrieren</a>
+      <div class="register" *ngIf="!auth.loggedIn">
+        <a href="/login">Anmelden</a>
+        <a href="/register">Registrieren</a>
+      </div>
     </div>
   </div>
 </header>

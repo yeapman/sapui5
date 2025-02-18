@@ -7,6 +7,8 @@ import {
   Validators
 } from '@angular/forms';
 import {NgClass} from '@angular/common';
+import {UserService} from '../services/user.service';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-registration',
@@ -27,7 +29,7 @@ export class RegistrationComponent {
     Validators.minLength(6)
   ]);
 
-  constructor(private formBuilder: UntypedFormBuilder) {
+  constructor(private formBuilder: UntypedFormBuilder, private userService: UserService,  private router: Router) {
     this.registerForm = this.formBuilder.group({
       email: this.email,
       password: this.password
@@ -43,7 +45,13 @@ export class RegistrationComponent {
   }
 
   register(): void {
-    console.log(this.registerForm);
+    this.userService.register(this.registerForm.value).subscribe({
+      next: () => {
+        // this.toast.setMessage('You successfully registered!', 'success');
+        // this.router.navigate(['/login']);
+      },
+      // error: () => this.toast.setMessage('Email already exists', 'danger')
+    });
   }
 
 

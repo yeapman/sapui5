@@ -18,31 +18,44 @@ import {RegistrationComponent} from './registration/registration.component';
 import {NgClass} from '@angular/common';
 import {ReactiveFormsModule} from '@angular/forms';
 import {BrowserModule} from '@angular/platform-browser';
+import {UserService} from './services/user.service';
+import {
+  HttpClient,
+  HttpHandler,
+  provideHttpClient,
+  withInterceptorsFromDi
+} from '@angular/common/http';
+import {AuthService} from './services/auth.service';
+import {LoginComponent} from './login/login.component';
+import {JwtModule} from '@auth0/angular-jwt';
 
 @NgModule({
   declarations: [
     AppComponent,
     DashboardComponent,
-    RegistrationComponent
+    RegistrationComponent,
+    LoginComponent
   ],
   imports: [
     AppRoutingModule,
     NgClass,
     ReactiveFormsModule,
-    BrowserModule
-    // JwtModule.forRoot({
-    //   config: {
-    //     tokenGetter: (): string | null => localStorage.getItem('token'),
-    //     // allowedDomains: ['localhost:3000', 'localhost:4200']
-    //   }
-    // })
+    BrowserModule,
+    JwtModule.forRoot({
+      config: {
+        tokenGetter: (): string | null => localStorage.getItem('token'),
+        // allowedDomains: ['localhost:3000', 'localhost:4200']
+      }
+    })
   ],
   providers: [
+    UserService,
+    AuthService,
+    provideHttpClient(withInterceptorsFromDi())
     // AuthService,
     // AuthGuardLogin,
     // AuthGuardAdmin,
     // CatService,
-    // UserService
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   bootstrap: [AppComponent]
