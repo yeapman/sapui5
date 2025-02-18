@@ -1,0 +1,51 @@
+// Angular
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+// import { JwtModule } from '@auth0/angular-jwt';
+// Modules
+// import { AppRoutingModule } from './app-routing.module';
+// import { SharedModule } from './shared/shared.module';
+// // Services
+// import { CatService } from './services/cat.service';
+// import { UserService } from './services/user.service';
+// import { AuthService } from './services/auth.service';
+// import { AuthGuardLogin } from './services/auth-guard-login.service';
+// import { AuthGuardAdmin } from './services/auth-guard-admin.service';
+// Components
+import { AppComponent } from './app.component';
+import {AppRoutingModule} from './app.routes';
+import {DashboardComponent} from './dashboard/dashboard.component';
+import {RegistrationComponent} from './registration/registration.component';
+import {NgClass} from '@angular/common';
+import {ReactiveFormsModule} from '@angular/forms';
+import {BrowserModule} from '@angular/platform-browser';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    DashboardComponent,
+    RegistrationComponent
+  ],
+  imports: [
+    AppRoutingModule,
+    NgClass,
+    ReactiveFormsModule,
+    BrowserModule
+    // JwtModule.forRoot({
+    //   config: {
+    //     tokenGetter: (): string | null => localStorage.getItem('token'),
+    //     // allowedDomains: ['localhost:3000', 'localhost:4200']
+    //   }
+    // })
+  ],
+  providers: [
+    // AuthService,
+    // AuthGuardLogin,
+    // AuthGuardAdmin,
+    // CatService,
+    // UserService
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  bootstrap: [AppComponent]
+})
+
+export class AppModule { }

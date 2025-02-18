@@ -10,7 +10,7 @@ import {NgClass} from '@angular/common';
 
 @Component({
   selector: 'app-registration',
-  imports: [ReactiveFormsModule, NgClass],
+  standalone: false,
   templateUrl: './registration.component.html',
   styleUrl: './registration.component.scss'
 })

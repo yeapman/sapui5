@@ -6,7 +6,7 @@ import {ReactiveFormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [ReactiveFormsModule],
+  standalone: false,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
