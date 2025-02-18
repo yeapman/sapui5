@@ -13,6 +13,9 @@
         <a href="/login">Anmelden</a>
         <a href="/register">Registrieren</a>
       </div>
+      <div class="user" *ngIf="auth.loggedIn">
+       <span>Hello, {{name}}</span>
+      </div>
     </div>
   </div>
 </header>
