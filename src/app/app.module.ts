@@ -28,13 +28,15 @@ import {
 import {AuthService} from './services/auth.service';
 import {LoginComponent} from './login/login.component';
 import {JwtModule} from '@auth0/angular-jwt';
+import {StrainsComponent} from './strains/strains.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     DashboardComponent,
     RegistrationComponent,
-    LoginComponent
+    LoginComponent,
+    StrainsComponent
   ],
   imports: [
     AppRoutingModule,
