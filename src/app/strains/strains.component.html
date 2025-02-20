@@ -22,10 +22,31 @@
       </button>
 
       <!-- Product List -->
-      <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
-        <div class="border p-4 rounded shadow" *ngFor="let product of products">
-          <h3 class="font-semibold">{{ product.name }}</h3>
-          <p class="text-gray-600">{{ product.price }}$</p>
+      <div class="products grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
+        <div class="header">2.182 Ergebnisse für deine Suche</div>
+        <div class="border p-6 rounded shadow" *ngFor="let product of products">
+          <div class="text">Grünhorn BC 17/1 A&B: Apples and Bananas</div>
+          <div class="ratings">
+            <div class="flex space-x-1">
+              <ng-container *ngFor="let star of [1, 2, 3, 4, 5]; let i = index">
+                <svg
+                  class="w-6 h-6"
+                  [ngClass]="rating >= i + 1 ? 'text-yellow-400' : 'text-gray-300'"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.284 3.95a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.37 2.453a1 1 0 00-.364 1.118l1.285 3.95c.3.921-.755 1.688-1.54 1.118l-3.37-2.453a1 1 0 00-1.176 0l-3.37 2.453c-.784.57-1.838-.197-1.54-1.118l1.285-3.95a1 1 0 00-.364-1.118L2.066 9.377c-.784-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.285-3.95z"
+                  ></path>
+                </svg>
+              </ng-container>
+            </div>
+
+          </div>
+          <div class="howmuch">7999 Bewertungen</div>
+          <div class="about">Mit einer Ersparnis von bis zu 50% finden Sie in diesem online Shop eine große Auswahl an Arzneimitteln und Medikamenten sowie Gesundheitsartikeln. Von Homöopathie und Naturheilkunde, Nahrungsergänzungsmitteln über Kosmetik bis hin zur Tiergesundheit finden Sie bei Ihrer persönlichen Versandapotheke alles. Der Versand ist ab 10€ versandkostenfrei und es werden diverse Zahlungsarten angeboten. Sie können auch selbstverständlich auch Ihre Rezepte einreichen und erhalten Ihre Bestellung schnell und bequem nach Hause.</div>
+<!--          <h3 class="font-semibold">{{ product.name }}</h3>-->
+<!--          <p class="text-gray-600">{{ product.price }}$</p>-->
         </div>
       </div>
     </div>

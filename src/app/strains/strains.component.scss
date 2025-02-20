@@ -1,3 +1,4 @@
+
 .categorie {
   display: flex;
   margin: 0 auto;
@@ -8,4 +9,13 @@
 .rating {
   color: black;
   border:1px black solid;
+}
+.products .border {
+  background: rgb(255, 255, 255);
+  border-radius: 8px;
+  box-shadow: rgba(24, 39, 75, 0.08) 0px 1px 5px 0px;
+  border-top: 7px solid #74C365;
+}
+.products .border .text {
+  font-weight: bold;
 }

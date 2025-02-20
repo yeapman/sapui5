@@ -1,5 +1,10 @@
-import { Component } from '@angular/core';
-
+import { Component, Input } from '@angular/core';
+interface Review {
+  author: string;
+  rating: number;
+  comment: string;
+  date: string;
+}
 @Component({
   selector: 'app-strains',
   standalone: false,
@@ -15,6 +20,8 @@ export class StrainsComponent {
     { name: 'Продукт 2', price: 200 },
     { name: 'Продукт 3', price: 300 },
   ];
+  @Input() rating: number = 5
+
 
   showMenu = false;
 
