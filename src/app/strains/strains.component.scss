@@ -8,14 +8,35 @@
 }
 .rating {
   color: black;
-  border:1px black solid;
+  border-left: 2px solid rgba(0, 0, 0, 0.2);
+  border-right: 2px solid rgba(0, 0, 0, 0.2);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+  border-top: 2px solid rgba(0, 0, 0, 0.2);
 }
 .products .border {
   background: rgb(255, 255, 255);
   border-radius: 8px;
   box-shadow: rgba(24, 39, 75, 0.08) 0px 1px 5px 0px;
   border-top: 7px solid #74C365;
+  border-left: 2px solid rgba(0, 0, 0, 0.2);
+  border-right: 2px solid rgba(0, 0, 0, 0.2);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+
 }
 .products .border .text {
   font-weight: bold;
+}
+.rating_current span {
+  font-weight: bold;
+}
+.about {
+  display: flex;
+}
+
+.all-product {
+  cursor: pointer;
+}
+.all-product:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transform: scale(1.01);
 }
