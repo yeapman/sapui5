@@ -29,6 +29,8 @@ import {AuthService} from './services/auth.service';
 import {LoginComponent} from './login/login.component';
 import {JwtModule} from '@auth0/angular-jwt';
 import {StrainsComponent} from './strains/strains.component';
+import {ProductService} from './services/products.service';
+import {RatingFilterPipe} from './pipe/rating-filter.pipe';
 
 @NgModule({
   declarations: [
@@ -36,7 +38,8 @@ import {StrainsComponent} from './strains/strains.component';
     DashboardComponent,
     RegistrationComponent,
     LoginComponent,
-    StrainsComponent
+    StrainsComponent,
+    RatingFilterPipe
   ],
   imports: [
     AppRoutingModule,
@@ -53,6 +56,7 @@ import {StrainsComponent} from './strains/strains.component';
   providers: [
     UserService,
     AuthService,
+    ProductService,
     provideHttpClient(withInterceptorsFromDi())
     // AuthService,
     // AuthGuardLogin,

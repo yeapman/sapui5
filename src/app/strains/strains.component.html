@@ -3,15 +3,12 @@
     <!-- Sidebar -->
     <div class="rating w-64 bg-white-800 text-white p-4 hidden md:block">
       <h2 class="text-lg font-semibold mb-4">Rating</h2>
-      <div class="Any">Any</div>
-      <div class="three">3+</div>
-      <div class="four">4+</div>
-      <div class="five">5+</div>
-<!--      <ul>-->
-<!--        <li class="py-2 px-3 rounded hover:bg-gray-700 color:black cursor-pointer">Категория 1</li>-->
-<!--        <li class="py-2 px-3 rounded hover:bg-gray-700 cursor-pointer">Категория 2</li>-->
-<!--        <li class="py-2 px-3 rounded hover:bg-gray-700 cursor-pointer">Категория 3</li>-->
-<!--      </ul>-->
+     <div class="rating-all">
+       <button class="Any" (click)="filterProducts('any')">Any</button>
+       <button class="three" (click)="filterProducts('3+')">3+</button>
+       <button class="four" (click)="filterProducts('4+')">4+</button>
+       <button class="five" (click)="filterProducts('4.5+')">4.5+</button>
+     </div>
     </div>
 
     <!-- Main Content -->
@@ -23,34 +20,34 @@
 
       <!-- Product List -->
       <div class="products grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
-        <div class="header">2.182 Ergebnisse für deine Suche</div>
-        <div class="border p-6 rounded shadow all-product" *ngFor="let product of products">
-          <div class="text">Grünhorn BC 17/1 A&B: Apples and Bananas</div>
+        <div class="header">2.182 Ergebnisse für deine Suche <button (click)="getStrains()">Get</button></div>
+        <div class="border p-6 rounded shadow all-product" *ngFor="let product of products | ratingFilter:selectedRating">
+          <div class="text">{{product.name}}</div>
           <div class="ratings">
             <div class="flex space-x-1">
-              <div class="rating_current"><span>4.75</span>/5.00</div>
-              <ng-container *ngFor="let star of [1, 2, 3, 4, 5]; let i = index">
-                <svg
-                  class="w-6 h-6"
-                  [ngClass]="rating >= i + 1 ? 'text-yellow-400' : 'text-gray-300'"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.284 3.95a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.37 2.453a1 1 0 00-.364 1.118l1.285 3.95c.3.921-.755 1.688-1.54 1.118l-3.37-2.453a1 1 0 00-1.176 0l-3.37 2.453c-.784.57-1.838-.197-1.54-1.118l1.285-3.95a1 1 0 00-.364-1.118L2.066 9.377c-.784-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.285-3.95z"
-                  ></path>
-                </svg>
-              </ng-container>
+              <div class="rating_current"><span>{{ product.rating }}</span>/5.00</div>
+<!--              <ng-container *ngFor="let star of [1, 2, 3, 4, 5]; let i = index">-->
+<!--                <svg-->
+<!--                  class="w-6 h-6"-->
+<!--                  [ngClass]="rating >= i + 1 ? 'text-yellow-400' : 'text-gray-300'"-->
+<!--                  fill="currentColor"-->
+<!--                  viewBox="0 0 20 20"-->
+<!--                >-->
+<!--                  <path-->
+<!--                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.284 3.95a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.37 2.453a1 1 0 00-.364 1.118l1.285 3.95c.3.921-.755 1.688-1.54 1.118l-3.37-2.453a1 1 0 00-1.176 0l-3.37 2.453c-.784.57-1.838-.197-1.54-1.118l1.285-3.95a1 1 0 00-.364-1.118L2.066 9.377c-.784-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.285-3.95z"-->
+<!--                  ></path>-->
+<!--                </svg>-->
+<!--              </ng-container>-->
             </div>
 
           </div>
-          <div class="howmuch">7999 Bewertungen</div>
+          <div class="howmuch">{{product.feedback}}</div>
           <div class="about">
             <div class="about_photo">
               <img src="/assets/images/image1.png" alt="">
             </div>
             <div class="about_text">
-              Mit einer Ersparnis von bis zu 50% finden Sie in diesem online Shop eine große Auswahl an Arzneimitteln und Medikamenten sowie Gesundheitsartikeln. Von Homöopathie und Naturheilkunde, Nahrungsergänzungsmitteln über Kosmetik bis hin zur Tiergesundheit finden Sie bei Ihrer persönlichen Versandapotheke alles. Der Versand ist ab 10€ versandkostenfrei und es werden diverse Zahlungsarten angeboten. Sie können auch selbstverständlich auch Ihre Rezepte einreichen und erhalten Ihre Bestellung schnell und bequem nach Hause.</div>
+              {{product.description}}
           </div>
 <!--          <h3 class="font-semibold">{{ product.name }}</h3>-->
 <!--          <p class="text-gray-600">{{ product.price }}$</p>-->
