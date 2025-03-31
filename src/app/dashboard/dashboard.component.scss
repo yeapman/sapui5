@@ -142,13 +142,166 @@ $main-green: #74C365;
 }
 .main-text {
   width: 100%;
-  background-color: #f6fdf4;
+  background: linear-gradient(180deg, #fff 0, #f9fafb 100%);
+  background-image: linear-gradient(rgb(255, 255, 255) 0px, rgb(249, 250, 251) 100%);
+  background-position-x: initial;
+  background-position-y: initial;
+  background-size: initial;
+  background-repeat: initial;
+  background-attachment: initial;
+  background-origin: initial;
+  background-clip: initial;
+  background-color: initial;
+  //background-color: #f6fdf4;
 }
 .main-text_our {
-  color: $main-green;
+  //color: $main-green;
   width: 70%;
   margin: 0 auto;
 }
+.main-text-auswahl {
+  color: #37373d;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.23;
+  letter-spacing: .21px;
+  margin-bottom: 24px;
+}
+.homepage-heading__button-wrapper button {
+  color: rgb(255, 255, 255);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.07px;
+  display: block;
+  max-width: 400px;
+  appearance: none;
+  transition: 0.3s ease-in-out;
+  padding: 14px 40px;
+  border-radius: 0.5rem;
+  background: rgb(0, 39, 255);
+  margin: 40px auto 0px;
+  text-wrap: nowrap;
+  cursor: pointer;
+  font-size: 1.125rem
+}
+
 .all-prodact {
   cursor: pointer;
+}
+.main-text_our {
+  padding-top: 100px;
+}
+
+
+
+
+.container_links {
+  font-family: "Spline Sans", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  //height: 100vh;
+}
+.content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+}
+.image-container {
+  flex: 0 0 60%;
+  display: flex;
+  justify-content: center;
+}
+.image-container img {
+  width: 560px;
+  height: 376px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.text-container_links {
+  flex: 1;
+  padding: 20px;
+  text-align: left;
+  font-family: "Spline Sans", sans-serif;
+}
+
+
+
+.container_rechts {
+  font-family: "Spline Sans", sans-serif;
+  padding-top: 50px;
+  padding-top: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  //height: 100vh;
+}
+.content {
+  font-family: "Spline Sans", sans-serif;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+}
+.text-container_rechts {
+  flex: 1;
+  padding: 20px;
+  text-align: right;
+}
+.image-container {
+  flex: 0 0 60%;
+  display: flex;
+  justify-content: center;
+}
+.image-container img {
+  width: 560px;
+  height: 376px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.text-container_links span {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 46px;
+  color: #333;
+  margin: 0;
+}
+.text-container_rechts span {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 46px;
+  color: #333;
+  margin: 0;
+}
+
+
+.why_we {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.strainsis_why {
+  text-align: center;
+  color: #333;
+  font-size: 36px;
+  line-height: 53px;
+  font-weight: 700;
+}
+.our_plus {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  justify-content: space-between;
+}
+.column_plus, .chats_minus {
+  width: 45%;
 }

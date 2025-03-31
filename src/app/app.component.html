@@ -10,8 +10,8 @@
   <div class="auth-container">
     <div class="auth">
       <div class="register" *ngIf="!auth.loggedIn">
-        <a href="/login">Anmelden</a>
-        <a href="/register">Registrieren</a>
+        <a class="anmelden" href="/login">Anmelden</a>
+        <a class="registrieren" href="/register">Registrieren</a>
       </div>
       <div class="user" *ngIf="auth.loggedIn">
        <span>Hello, {{name}}</span>
@@ -22,7 +22,7 @@
 
 
 <div class="bottom-menu">
-  <div class="menu-item"> <a href="/strains">Strains </a> </div>
+  <div class="menu-item"> <a class="strains" href="/strains">Strains </a> </div>
   <div class="menu-item">Cannabisblüten</div>
   <div class="menu-item">Extrakte</div>
   <div class="menu-item">Cannabis Rezept</div>

@@ -7,7 +7,7 @@ $main-green: #74C365;
   align-items: center;
   background-color: white;
   padding: 10px 20px;
-  color: $main-green;
+  color: #37373d;
   width: 100%;
 }
 
@@ -36,7 +36,7 @@ $main-green: #74C365;
 
 .search input {
   padding: 5px;
-  border: 1px solid $main-green;
+  border: 1px solid #37373d;
   border-radius: 5px;
   width: 100%;
   max-width: 300px;
@@ -73,6 +73,7 @@ a:hover {
   position: relative;
   border-bottom: 2px solid #e0e0e0; /* Тонкая полоса снизу */
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Легкая тень */
+
 }
 
 .menu-container {
@@ -85,16 +86,42 @@ a:hover {
 
 .menu-item {
   font-weight: bold;
-  color: $main-green;
+  color: #37373d;
   cursor: pointer;
   transition: color 0.3s ease;
   padding: 5px;
 }
 
 .menu-item:hover {
-  color: #90ee90;
+  color: #37373d;
 }
 
 .logo {
   font-weight: bold;
+}
+.anmelden {
+  background-color: #fff;
+  border: 1px solid #0027ff;
+  border-radius: 8px;
+  color: #0027ff;
+  padding: .375rem 1.5rem;
+  font-family: "Spline Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.75;
+}
+.registrieren {
+  background-color: #0027ff;
+  color: #fff;
+  border: 1px solid #0027ff;
+  border-radius: 8px;
+  padding: .375rem 1.5rem;
+  font-family: "Spline Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.75;
+  margin-left: 10px;
+}
+.strains {
+  color:#37373d
 }
