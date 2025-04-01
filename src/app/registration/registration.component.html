@@ -1,6 +1,6 @@
-<div class="flex items-center justify-center bg-gray-100">
+<div class="flex items-center justify-center bg-gray-100 Registrieren">
   <div class="w-full max-w-sm bg-white shadow-lg rounded-xl p-8 top-menu">
-    <h2 class="text-2xl font-bold text-center text-gray-900">Регистрация в аккаунт</h2>
+    <h2 class="text-2xl font-bold text-center text-gray-900">Konto registrieren</h2>
 
     <form class="mt-6" [formGroup]="registerForm" (ngSubmit)="register()">
       <div class="mb-4">
@@ -9,12 +9,12 @@
       </div>
 
       <div class="mb-4">
-        <label class="block text-gray-700" [ngClass]="setClassPassword()">Пароль</label>
+        <label class="block text-gray-700" [ngClass]="setClassPassword()">Passwort</label>
         <input type="password" class="form-control" class="w-full px-4 py-2 mt-2 border rounded-lg focus:ring-2 focus:ring-blue-400" formControlName="password">
       </div>
 
-      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
-        Войти
+      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition registration-btn">
+        Jetzt registrieren
       </button>
     </form>
   </div>
