@@ -266,3 +266,26 @@
     </div>
   </div>
 </div>
+
+
+
+<!-- faq.component.html -->
+<!-- faq.component.html -->
+<div class="faq-about">
+  <!-- faq.component.html -->
+  <div class="faq-container">
+    <h2 class="faq-title">FAQ</h2>
+
+    <div class="faq-item" *ngFor="let item of faqItems; let i = index"
+         (mouseenter)="hoverItem(i)" (mouseleave)="unhoverItem(i)"
+         [class.hovered]="currentHoverIndex === i">
+      <div class="question" [class.active]="item.isOpen" (click)="toggleItem(i)">
+        <h3>{{item.question}}</h3>
+        <span class="icon">{{item.isOpen ? '−' : '+'}}</span>
+      </div>
+      <div class="answer" [@expandCollapse]="item.isOpen ? 'expanded' : 'collapsed'">
+        <p>{{item.answer}}</p>
+      </div>
+    </div>
+  </div>
+</div>

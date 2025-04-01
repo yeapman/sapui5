@@ -454,6 +454,7 @@ $main-green: #74C365;
   padding: 40px 20px;
   max-width: 1200px;
   margin: 0 auto;
+  padding-bottom: 70px;
 }
 
 .section-heading {
@@ -530,5 +531,144 @@ $main-green: #74C365;
   .review-card {
     width: 100%;
     max-width: 300px;
+  }
+}
+
+
+//FAQ
+/* faq.component.scss */
+/* faq.component.scss */
+.faq-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.faq-title {
+  color: black;
+  font-size: 36px;
+  line-height: 53px;
+  font-weight: 700;
+  font-family: "Spline Sans", sans-serif;
+  margin: 0px 0px 15px;
+  transition: 0.5s ease-in-out;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.faq-item {
+  margin-bottom: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 39, 255, 0.2);
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: white;
+  cursor: pointer;
+
+  &.active {
+    color: rgb(0, 39, 255);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+}
+
+.icon {
+  font-size: 20px;
+  color: rgb(0, 39, 255);
+}
+
+.answer-wrapper {
+  display: block;
+}
+
+.answer {
+  padding: 0 15px;
+  background: rgba(0, 39, 255, 0.05);
+
+  p {
+    margin: 0;
+    padding: 15px 0;
+    line-height: 1.5;
+  }
+}
+.faq-about {
+   background-color: #FBFBFC;
+  padding-bottom: 50px;
+}
+
+
+/* faq.component.scss */
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.faq-title {
+  color: rgb(0, 39, 255);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.faq-item {
+  margin-bottom: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 39, 255, 0.2);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: rgba(0, 39, 255, 0.05);
+    box-shadow: 0 0 10px rgba(0, 39, 255, 0.2);
+  }
+
+  &.hovered {
+    animation: blink 1.5s infinite;
+  }
+}
+
+@keyframes blink {
+  0% { background-color: rgba(0, 39, 255, 0.05); }
+  50% { background-color: rgba(0, 39, 255, 0.2); }
+  100% { background-color: rgba(0, 39, 255, 0.05); }
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: white;
+  cursor: pointer;
+
+  &.active {
+    color: rgb(0, 39, 255);
+  }
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.icon {
+  font-size: 20px;
+  color: rgb(0, 39, 255);
+}
+
+.answer {
+  background: rgba(0, 39, 255, 0.05);
+
+  p {
+    margin: 0;
+    padding: 15px;
   }
 }

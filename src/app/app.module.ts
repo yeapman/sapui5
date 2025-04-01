@@ -31,6 +31,7 @@ import {JwtModule} from '@auth0/angular-jwt';
 import {StrainsComponent} from './strains/strains.component';
 import {ProductService} from './services/products.service';
 import {RatingFilterPipe} from './pipe/rating-filter.pipe';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import {RatingFilterPipe} from './pipe/rating-filter.pipe';
     RatingFilterPipe
   ],
   imports: [
+    BrowserAnimationsModule,
     AppRoutingModule,
     NgClass,
     ReactiveFormsModule,
