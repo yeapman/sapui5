@@ -9,6 +9,12 @@ $main-green: #74C365;
   padding: 10px 20px;
   color: #37373d;
   width: 100%;
+
+  padding: 10px 0;
+  background-color: white;
+  position: relative;
+  border-bottom: 2px solid #e0e0e0; /* Тонкая полоса снизу */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Легкая тень */
 }
 
 .header > div {
@@ -68,11 +74,11 @@ a:hover {
 .bottom-menu {
   display: flex;
   justify-content: center;
-  padding: 10px 0;
-  background-color: white;
-  position: relative;
-  border-bottom: 2px solid #e0e0e0; /* Тонкая полоса снизу */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Легкая тень */
+  //padding: 10px 0;
+  //background-color: white;
+  //position: relative;
+  //border-bottom: 2px solid #e0e0e0; /* Тонкая полоса снизу */
+  //box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Легкая тень */
 
 }
 
@@ -90,6 +96,7 @@ a:hover {
   cursor: pointer;
   transition: color 0.3s ease;
   padding: 5px;
+  width: 170px;
 }
 
 .menu-item:hover {

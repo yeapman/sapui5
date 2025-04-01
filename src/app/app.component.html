@@ -1,36 +1,41 @@
 <header class="header">
-  <div class="logo-container">
-    <div class="logo" (click)="logout()">strainsis.com</div>
-  </div>
-  <div class="search-container">
-    <div class="search">
-      <input type="text" placeholder="Suchen..." />
+  <div class="main">
+    <div class="logo-container">
+      <div class="logo" (click)="logout()">strainsis.com</div>
+    </div>
+
+    <div class="bottom-menu">
+      <div class="menu-item"> <a class="strains" href="/strains">Strain-Bewertungen </a> </div>
+      <div class="menu-item">Unser KI-Chatbot</div>
+<!--      <div class="menu-item">Extrakte</div>-->
+<!--      <div class="menu-item">Cannabis Rezept</div>-->
+
+      <div class="menu-item">Kontakt</div>
+<!--      <div class="menu-item">Best Buds</div>-->
+    </div>
+
+    <!--  <div class="search-container">-->
+    <!--    <div class="search">-->
+    <!--      <input type="text" placeholder="Suchen..." />-->
+    <!--    </div>-->
+    <!--  </div>-->
+    <div class="auth-container">
+      <div class="auth">
+        <div class="register" *ngIf="!auth.loggedIn">
+          <a class="anmelden" href="/login">Anmelden</a>
+          <a class="registrieren" href="/register">Registrieren</a>
+        </div>
+        <div class="user" *ngIf="auth.loggedIn">
+          <span>Hello, {{name}}</span>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="auth-container">
-    <div class="auth">
-      <div class="register" *ngIf="!auth.loggedIn">
-        <a class="anmelden" href="/login">Anmelden</a>
-        <a class="registrieren" href="/register">Registrieren</a>
-      </div>
-      <div class="user" *ngIf="auth.loggedIn">
-       <span>Hello, {{name}}</span>
-      </div>
-    </div>
-  </div>
+
 </header>
 
 
-<div class="bottom-menu">
-  <div class="menu-item"> <a class="strains" href="/strains">Strains </a> </div>
-  <div class="menu-item">Cannabisblüten</div>
-  <div class="menu-item">Extrakte</div>
-  <div class="menu-item">Cannabis Rezept</div>
-  <div class="menu-item">Ratgeber</div>
-  <div class="menu-item">Kontakt</div>
-  <div class="menu-item">Best Buds</div>
-  <div class="menu-item">Shop</div>
-</div>
+
 
 
 <router-outlet />
