@@ -672,3 +672,93 @@ $main-green: #74C365;
     padding: 15px;
   }
 }
+
+
+/* home.component.scss */
+/* home.component.scss */
+/* home.component.scss */
+/* home.component.scss */
+.promo-container {
+  background-size: cover;
+  background-position: center;
+  //min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.promo-wrapper {
+  width: 100%;
+  max-width: 1200px; /* Фиксированная максимальная ширина */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.promo-content {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  padding: 40px;
+  text-align: center;
+  width: 100%;
+}
+
+/* Остальные стили остаются без изменений */
+.promo-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.promo-subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: #000;
+}
+
+.promo-feature {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: #000;
+}
+
+.cta-button {
+  background: #0D6EFD;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background: #0b5ed7;
+  }
+}
+
+.promo-note {
+  color: #000;
+  font-size: 0.9rem;
+
+  p {
+    margin: 5px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .promo-content {
+    padding: 20px;
+  }
+
+  .promo-title {
+    font-size: 1.8rem;
+  }
+
+  .promo-subtitle {
+    font-size: 1.2rem;
+  }
+}

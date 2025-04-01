@@ -35,6 +35,9 @@ import { trigger, state, style, transition, animate } from '@angular/animations'
   ]
 })
 export class DashboardComponent implements OnInit {
+  backgroundImage = 'assets/images/back2.png';
+
+
   faqItems = [
     {
       question: 'Wie wählt man den passenden Strain aus?',

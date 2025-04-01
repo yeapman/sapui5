@@ -270,9 +270,7 @@
 
 
 <!-- faq.component.html -->
-<!-- faq.component.html -->
 <div class="faq-about">
-  <!-- faq.component.html -->
   <div class="faq-container">
     <h2 class="faq-title">FAQ</h2>
 
@@ -285,6 +283,29 @@
       </div>
       <div class="answer" [@expandCollapse]="item.isOpen ? 'expanded' : 'collapsed'">
         <p>{{item.answer}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- home.component.html -->
+<!-- home.component.html -->
+<div class="promo-container" >
+  <div class="promo-wrapper">
+    <div class="promo-content" [style.backgroundImage]="'url(' + backgroundImage + ')'">
+      <h1 class="promo-title">Strainsis KI-Chat steht bereit, um zu helfen</h1>
+
+      <p class="promo-subtitle">Finde genau das, was du brauchst</p>
+      <p class="promo-feature">Echte Erfahrungsberichte von Nutzern</p>
+
+      <button class="cta-button">
+        Try CHAT for free
+      </button>
+
+      <div class="promo-note">
+        <p>Kostenlos testen!</p>
+        <p>Jederzeit kündbar</p>
       </div>
     </div>
   </div>
