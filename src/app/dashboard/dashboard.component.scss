@@ -689,13 +689,6 @@ $main-green: #74C365;
   padding-bottom: 50px;
 }
 
-.promo-wrapper {
-  width: 100%;
-  max-width: 1200px; /* Фиксированная максимальная ширина */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
 
 .promo-content {
   background-color: rgba(255, 255, 255, 0.8);
@@ -762,3 +755,14 @@ $main-green: #74C365;
     font-size: 1.2rem;
   }
 }
+.promo-wrapper {
+  background-color: #e8e8fd!important;
+  transition: background .3s, border .3s, border-radius .3s, box-shadow .3s!important;
+  width: 100%;
+  max-width: 1200px; /* Фиксированная максимальная ширина */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
