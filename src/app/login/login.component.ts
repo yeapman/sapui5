@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -9,6 +9,7 @@ import {
 } from "@angular/forms";
 import {Router} from '@angular/router';
 import {AuthService} from '../services/auth.service';
+import {ErrorModalComponent} from '../../shared/error-modal/error-modal.component';
 
 @Component({
   selector: 'app-login',
@@ -17,7 +18,7 @@ import {AuthService} from '../services/auth.service';
   styleUrl: './login.component.scss'
 })
 export class LoginComponent implements OnInit {
-
+  @ViewChild('errorModal') errorModal!: ErrorModalComponent;
   loginForm: UntypedFormGroup;
   email = new UntypedFormControl('', [
     Validators.email,
@@ -29,6 +30,7 @@ export class LoginComponent implements OnInit {
     Validators.required,
     Validators.minLength(6)
   ]);
+
 
   constructor(private auth: AuthService,
               private formBuilder: UntypedFormBuilder,
@@ -45,8 +47,18 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  login(): void {
-    this.auth.login(this.loginForm.value);
+  login() {
+    // if (this.loginForm.invalid) return;
+
+    this.auth.login(this.loginForm.value).subscribe({
+      next: data => {
+        console.log('Login successful', data);
+      },
+      error: error => {
+        // Ошибка уже обработана в сервисе, можно добавить доп. логику
+        console.error('Login failed', error);
+      }
+    });
   }
 
   setClassEmail(): object {

@@ -6,8 +6,9 @@ import { Router } from '@angular/router';
 import { UserService } from './user.service';
 // import { ToastComponent } from '../shared/toast/toast.component';
 import { User } from '../shared/models/user.model';
-import {BehaviorSubject} from 'rxjs';
+import {BehaviorSubject, catchError, Observable, tap, throwError} from 'rxjs';
 import {JwtHelperService} from '@auth0/angular-jwt';
+import {ErrorService} from './error.service';
 
 @Injectable()
 export class AuthService {
@@ -20,6 +21,7 @@ export class AuthService {
   constructor(private userService: UserService,
               private router: Router,
               private jwtHelper: JwtHelperService,
+              private errorService: ErrorService
               // public toast: ToastComponent
   ) {
     const token = localStorage.getItem('token');
@@ -29,18 +31,35 @@ export class AuthService {
     }
   }
 
-  login(emailAndPassword: { email: string; password: string }): void {
-    this.userService.login(emailAndPassword).subscribe({
-      next: res => {
+  login(emailAndPassword: { email: string; password: string }): Observable<any> {
+    return this.userService.login(emailAndPassword).pipe(
+      tap(res => {
         localStorage.setItem('token', res.token);
-        // const decodedUser = this.decodeUserFromToken(res.token);
         this.setCurrentUser(res);
         this.loggedIn = true;
         this.router.navigate(['/dashboard']);
-      },
-      error: () => console.log('login failed'),
-        // this.toast.setMessage('Invalid email or password!', 'danger')
-    });
+      }),
+      catchError(error => {
+        // Передаем ошибку в сервис
+        this.errorService.showError(
+          this.getErrorCode(error),
+          this.getErrorMessage(error)
+        );
+        return throwError(() => error);
+      })
+    );
+  }
+
+  private getErrorCode(error: any): string {
+    if (error.status === 401) return 'AUTH_401';
+    if (error.status === 0) return 'NETWORK_ERROR';
+    return 'UNKNOWN_ERROR';
+  }
+
+  private getErrorMessage(error: any): string {
+    if (error.status === 401) return 'Invalid email or password';
+    if (error.status === 0) return 'Network connection failed';
+    return error.message || 'An unknown error occurred';
   }
 
   logout(): void {

@@ -15,7 +15,7 @@ import { AppComponent } from './app.component';
 import {AppRoutingModule} from './app.routes';
 import {DashboardComponent} from './dashboard/dashboard.component';
 import {RegistrationComponent} from './registration/registration.component';
-import {NgClass} from '@angular/common';
+import {CommonModule, NgClass} from '@angular/common';
 import {ReactiveFormsModule} from '@angular/forms';
 import {BrowserModule} from '@angular/platform-browser';
 import {UserService} from './services/user.service';
@@ -32,6 +32,8 @@ import {StrainsComponent} from './strains/strains.component';
 import {ProductService} from './services/products.service';
 import {RatingFilterPipe} from './pipe/rating-filter.pipe';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {ErrorService} from './services/error.service';
+import {ErrorModalComponent} from '../shared/error-modal/error-modal.component';
 
 @NgModule({
   declarations: [
@@ -44,6 +46,8 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
   ],
   imports: [
     BrowserAnimationsModule,
+    CommonModule,
+    ErrorModalComponent,
     AppRoutingModule,
     NgClass,
     ReactiveFormsModule,
@@ -59,6 +63,7 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
     UserService,
     AuthService,
     ProductService,
+    ErrorService,
     provideHttpClient(withInterceptorsFromDi())
     // AuthService,
     // AuthGuardLogin,

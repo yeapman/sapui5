@@ -1,0 +1,26 @@
+<!-- error-modal.component.html -->
+
+<!-- error-modal.component.html -->
+<div class="error-modal" *ngIf="isVisible">
+  TEST MODAL CONTENT <!-- Простая текстовая проверка -->
+  {{ errorCode }}: {{ errorMessage }}
+</div>
+<div class="error-modal" *ngIf="isVisible">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Registrierungsfehler</h3>
+      <button class="close-btn" (click)="hide()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="error-code">
+        Fehlercode: <strong>{{errorCode}}</strong>
+      </div>
+      <p class="error-message">{{errorMessage}}</p>
+    </div>
+    <div class="modal-footer">
+      <button class="retry-btn" (click)="hide()">Erneut versuchen</button>
+    </div>
+  </div>
+  <div class="modal-backdrop" (click)="hide()"></div>
+</div>
+<app-error-modal #errorModal></app-error-modal>
