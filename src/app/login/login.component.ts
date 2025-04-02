@@ -49,7 +49,6 @@ export class LoginComponent implements OnInit {
 
   login() {
     // if (this.loginForm.invalid) return;
-
     this.auth.login(this.loginForm.value).subscribe({
       next: data => {
         console.log('Login successful', data);

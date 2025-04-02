@@ -9,7 +9,7 @@ import {CommonModule} from '@angular/common';
     <div class="modal-overlay" *ngIf="isVisible" (click)="hide()">
       <div class="modal-content" (click)="$event.stopPropagation()">
         <div class="modal-header">
-          <h2>Fehler: {{errorCode}}</h2>
+          <h2>Falsche E-Mail oder Passwort eingegeben</h2>
           <button class="close-btn" (click)="hide()">&times;</button>
         </div>
         <div class="modal-body">

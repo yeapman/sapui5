@@ -59,6 +59,7 @@ export class AuthService {
   private getErrorMessage(error: any): string {
     if (error.status === 401) return 'Invalid email or password';
     if (error.status === 0) return 'Network connection failed';
+    if (error.status === 422) return 'Shriben bitte deine Email und Password'
     return error.message || 'An unknown error occurred';
   }
 
