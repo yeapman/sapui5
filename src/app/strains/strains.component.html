@@ -1,13 +1,25 @@
 <div class="categorie">
   <div class="flex min-h-screen">
     <!-- Sidebar -->
-    <div class="rating w-64 bg-white-800 text-white p-4 hidden md:block">
+    <div class="rating bg-white-800 text-white p-4 hidden md:block">
       <h2 class="text-lg font-semibold mb-4">Rating</h2>
      <div class="rating-all">
-       <button class="Any" (click)="filterProducts('any')">Any</button>
-       <button class="three" (click)="filterProducts('3+')">3+</button>
-       <button class="four" (click)="filterProducts('4+')">4+</button>
-       <button class="five" (click)="filterProducts('4.5+')">4.5+</button>
+       <div class="any" (click)="filterProducts('any')">
+         <button class="Any">Any</button>
+       </div>
+       <div class="three" (click)="filterProducts('3+')">
+         <svg aria-hidden="true" viewBox="0 0 16 16" fill="inherit" class="CDS_Icon_icon__70b220 CDS_Icon_inherit__70b220" xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" role="img"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.88 6.225H16l-4.929 3.504-3.047 2.149-4.953 3.504L4.952 9.73 0 6.225h6.119L8 .572l1.881 5.653Zm1.596 4.812L8 11.9l4.929 3.527-1.453-4.392Z"></path></svg>
+         <button class="three">3+</button>
+       </div>
+       <div class="three" (click)="filterProducts('4+')">
+         <svg aria-hidden="true" viewBox="0 0 16 16" fill="inherit" class="CDS_Icon_icon__70b220 CDS_Icon_inherit__70b220" xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" role="img"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.88 6.225H16l-4.929 3.504-3.047 2.149-4.953 3.504L4.952 9.73 0 6.225h6.119L8 .572l1.881 5.653Zm1.596 4.812L8 11.9l4.929 3.527-1.453-4.392Z"></path></svg>
+         <button class="four">4+</button>
+       </div>
+       <div class="three" (click)="filterProducts('4.5+')">
+         <svg aria-hidden="true" viewBox="0 0 16 16" fill="inherit" class="CDS_Icon_icon__70b220 CDS_Icon_inherit__70b220" xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" role="img"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.88 6.225H16l-4.929 3.504-3.047 2.149-4.953 3.504L4.952 9.73 0 6.225h6.119L8 .572l1.881 5.653Zm1.596 4.812L8 11.9l4.929 3.527-1.453-4.392Z"></path></svg>
+         <button class="five">4.5+</button>
+       </div>
+
      </div>
     </div>
 
@@ -21,7 +33,7 @@
       <!-- Product List -->
       <div class="products grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
         <div class="header">2.182 Ergebnisse für deine Suche <button (click)="getStrains()">Get</button></div>
-        <div class="border p-6 rounded shadow all-product" *ngFor="let product of products | ratingFilter:selectedRating">
+        <div class="border p-6 rounded shadow all-product" *ngFor="let product of products | ratingFilter:selectedRating" (click)="navigateToDetail('1')">
           <div class="text">{{product.name}}</div>
           <div class="ratings">
             <div class="flex space-x-1">

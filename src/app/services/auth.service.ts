@@ -37,7 +37,7 @@ export class AuthService {
         localStorage.setItem('token', res.token);
         this.setCurrentUser(res);
         this.loggedIn = true;
-        this.router.navigate(['/dashboard']);
+        this.router.navigate(['/strains']);
       }),
       catchError(error => {
         // Передаем ошибку в сервис

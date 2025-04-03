@@ -24,7 +24,6 @@ export class StrainsComponent implements OnInit {
   //   { name: 'Продукт 3', price: 300 },
   // ];
   selectedRating = 'any';
-
   products: any;
 
   @Input() rating: number = 5
@@ -34,9 +33,14 @@ export class StrainsComponent implements OnInit {
 
   ngOnInit() {
     this.productService.getProducts().subscribe(products => {
-      console.log(products);
       this.products = products;
     })
+  }
+
+  navigateToDetail(id: string) {
+    this.router.navigate(['strains', id]);
+    // Или относительно текущего маршрута:
+    // this.router.navigate([id], { relativeTo: this.route });
   }
 
   showMenu = false;

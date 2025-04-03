@@ -17,7 +17,7 @@
   background: rgb(255, 255, 255);
   border-radius: 8px;
   box-shadow: rgba(24, 39, 75, 0.08) 0px 1px 5px 0px;
-  border-top: 7px solid #74C365;
+  border-top: 7px solid #0027ff;
   border-left: 2px solid rgba(0, 0, 0, 0.2);
   border-right: 2px solid rgba(0, 0, 0, 0.2);
   border-bottom: 2px solid rgba(0, 0, 0, 0.2);
@@ -47,5 +47,166 @@
 }
 
 .rating-all button {
+  cursor: pointer;
+}
+.three {
+  display: flex;
+}
+.three svg{
+  margin-top: 3px;
+}
+
+
+.rating-all {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rating-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.rating-item:hover {
+  border-color: #94a3b8;
+}
+
+.rating-item button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Цвета для звезд */
+.rating-item svg {
+  fill: #facc15; /* цвет звезды */
+}
+
+/* Опционально: стили для активного состояния */
+.rating-item.active {
+  border-color: #3b82f6;
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+
+
+.rating {
+  background: #f1f5f9; /* Изменяем фон контейнера для контраста */
+}
+
+.rating-all {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rating-item {
+  border: 2px solid #94a3b8; /* Увеличиваем толщину и меняем цвет */
+  border-radius: 6px; /* Делаем скругление больше */
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  background: white; /* Добавляем белый фон элементам */
+}
+
+.rating-item:hover {
+  border-color: #3b82f6; /* Меняем цвет при наведении */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Добавляем тень */
+}
+
+.rating-item button {
+  background: none;
+  border: none;
+  color: #1e293b; /* Темный цвет текста */
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500; /* Делаем текст полужирным */
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.rating-item svg {
+  fill: #facc15;
+}
+
+/* Пример активного состояния */
+.rating-item.active {
+  border-color: #3b82f6;
+  background-color: #bfdbfe;
+}
+
+
+
+ .rating-all {
+   display: inline-flex; /* Располагаем элементы в одну линию */
+   border: 2px solid #e2e8f0; /* Общая рамка для всей таблицы */
+   border-radius: 6px; /* Скругление для всей таблицы */
+   overflow: hidden; /* Скрываем выходящие за пределы элементы */
+ }
+
+.any, .three {
+  display: flex;
+  align-items: center;
+  border-right: 2px solid #e2e8f0; /* Разделители между элементами */
+  background: white;
+  padding: 8px 12px;
+}
+
+.any:last-child, .three:last-child {
+  border-right: none; /* Убираем границу у последнего элемента */
+}
+
+.any button, .three button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 14px;
+  color: #334155;
+}
+
+.CDS_Icon_icon__70b220 {
+  width: 16px;
+  height: 16px;
+  fill: #facc15; /* Цвет звезды */
+}
+
+/* Hover эффекты */
+.any:hover, .three:hover {
+  background-color: #f8fafc;
+}
+
+/* Активное состояние */
+.active-rating {
+  background-color: #eff6ff !important;
+  color: #2563eb;
+}
+
+.three {
   cursor: pointer;
 }
