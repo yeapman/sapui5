@@ -1,0 +1,24 @@
+<div class="reviews-container">
+  <h2>Reviews</h2>
+
+  <div class="controls">
+    <select [(ngModel)]="selectedSort">
+      @for (option of sortOptions; track option) {
+        <option [value]="option">{{ option }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="review-list">
+    @for (review of reviews; track review) {
+      <div class="review-card">
+        <div class="review-header">
+          <span class="author">{{ review.author }}</span>
+          <span class="date">{{ review.date }}</span>
+          <div class="rating">{{ review.rating }}/5</div>
+        </div>
+        <p class="review-text">{{ review.text }}</p>
+      </div>
+    }
+  </div>
+</div>

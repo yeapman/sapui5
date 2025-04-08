@@ -1,0 +1,79 @@
+.current_strain {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Добавлено центрирование по горизонтали */
+  gap: 15px;
+  padding: 16px;
+  width: 70%;
+  min-height: 120px; /* Минимальная высота для вертикального центрирования */
+  box-sizing: border-box;
+  margin: 0 auto;
+
+  .logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Центрирование содержимого по горизонтали */
+    justify-content: center; /* Центрирование по вертикали */
+    gap: 8px;
+    text-align: center;
+    //flex-grow: 1;
+
+    .title {
+      margin: 0;
+      font-size: 1.8em;
+      font-weight: 700;
+      color: #2c3e50;
+      width: 100%;
+    }
+
+    .reviews-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+
+      .reviews-count {
+        font-size: 0.95em;
+        color: #7f8c8d;
+      }
+
+      .stars {
+        display: flex;
+        gap: 3px;
+
+        .star {
+          color: #f1c40f;
+          font-size: 1.4em;
+          filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+        }
+      }
+    }
+  }
+}
+
+.main-container {
+  width: 50%;           /* 70% ширины экрана */
+  height: 70vh;          /* 70% высоты экрана */
+  margin: 0 auto;        /* центрирование по горизонтали */
+  display: flex;
+  gap: 15px;             /* промежуток между секциями */
+  border: 1px solid #ddd; /* для визуализации */
+  box-sizing: border-box;
+
+  .left-section {
+    flex: 0 0 60%;       /* запрет растягивания/сжатия, базовый размер 60% */
+    background: #f0f0f0; /* для визуализации */
+  }
+
+  .right-section {
+    flex: 0 0 40%;       /* базовый размер 40% */
+    background: #e0e0e0; /* для визуализации */
+  }
+}

@@ -35,6 +35,9 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {ErrorService} from './services/error.service';
 import {ErrorModalComponent} from '../shared/error-modal/error-modal.component';
 
+import {ReviewService} from './services/review.service';
+import {ReviewPageComponent} from './strains/rating-stars-component/rating-stars.component';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -48,6 +51,7 @@ import {ErrorModalComponent} from '../shared/error-modal/error-modal.component';
     BrowserAnimationsModule,
     CommonModule,
     ErrorModalComponent,
+    ReviewPageComponent,
     AppRoutingModule,
     NgClass,
     ReactiveFormsModule,
@@ -64,6 +68,7 @@ import {ErrorModalComponent} from '../shared/error-modal/error-modal.component';
     AuthService,
     ProductService,
     ErrorService,
+    ReviewService,
     provideHttpClient(withInterceptorsFromDi())
     // AuthService,
     // AuthGuardLogin,

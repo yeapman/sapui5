@@ -1,1 +1,52 @@
-<p>current-strain works!</p>
+<!--<div class="container">-->
+<!--  <h1>{{ strain.name }}</h1>-->
+
+<!--  <div class="rating-section">-->
+<!--    <div class="rating-value">-->
+<!--      {{ strain.rating }} / 5-->
+<!--    </div>-->
+<!--    <span class="reviews-count">({{ strain.reviewCount }} reviews)</span>-->
+<!--  </div>-->
+
+<!--  <div class="description">-->
+<!--    <h3>Description</h3>-->
+<!--    <p>{{ strain.description }}</p>-->
+<!--  </div>-->
+
+<!--  <div class="effects">-->
+<!--    <h3>Effects:</h3>-->
+<!--    <div class="effect-tags">-->
+<!--      @for (effect of strain.effects; track effect) {-->
+<!--        <span class="tag">{{ effect }}</span>-->
+<!--      }-->
+<!--    </div>-->
+<!--  </div>-->
+
+<!--  &lt;!&ndash; Компонент отзывов &ndash;&gt;-->
+<!--  <app-review-page [strainId]="strain.id"></app-review-page>-->
+<!--</div>-->
+
+<!-- component.html -->
+<div class="current_strain">
+  <div class="img-logo">
+    <img class="logo" src="assets/logo.png" alt="Логотип">
+  </div>
+  <div class="content">
+    <h2 class="title">strains</h2>
+    <div class="reviews-info">
+      <span class="reviews-count">142 отзыва</span>
+      <div class="stars">
+        <span *ngFor="let star of [1,2,3,4,5]" class="star">★</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main-container">
+  <div class="left-section">
+
+1
+
+  </div>
+  <div class="right-section">2</div>
+</div>
