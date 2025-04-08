@@ -1,6 +1,8 @@
 // current-strain.component.ts
 import {Component, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
+import {MatDialog} from '@angular/material/dialog';
+import {ReviewModalComponent} from '../../../shared/review-modal/review-modal.component';
 
 interface Review {
   id: number;
@@ -25,6 +27,21 @@ export class CurrentStrainComponent implements OnInit {
 
   ngOnInit() {
     this.loadReviews();
+  }
+  constructor(private dialog: MatDialog) {
+  }
+
+  openReviewModal(): void {
+    const dialogRef = this.dialog.open(ReviewModalComponent, {
+      width: '500px'
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Отзыв отправлен:', result);
+        // Отправка данных на сервер
+      }
+    });
   }
 
 

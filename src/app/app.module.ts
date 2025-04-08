@@ -37,6 +37,7 @@ import {ErrorModalComponent} from '../shared/error-modal/error-modal.component';
 
 import {ReviewService} from './services/review.service';
 import {ReviewPageComponent} from './strains/rating-stars-component/rating-stars.component';
+import {RouterModule} from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -56,6 +57,7 @@ import {ReviewPageComponent} from './strains/rating-stars-component/rating-stars
     NgClass,
     ReactiveFormsModule,
     BrowserModule,
+    RouterModule,
     JwtModule.forRoot({
       config: {
         tokenGetter: (): string | null => localStorage.getItem('token'),
