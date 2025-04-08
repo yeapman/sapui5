@@ -45,8 +45,26 @@
 <div class="main-container">
   <div class="left-section">
 
-1
+    <div class="reviews-container">
+      <div class="review-card" *ngFor="let review of reviews">
+        <div class="review-header">
+          <div class="stars">
+        <span *ngFor="let star of [1,2,3,4,5]"
+              [class.filled]="star <= review.rating">★</span>
+          </div>
+          <span class="date">{{ review.date | date:'mediumDate' }}</span>
+        </div>
+        <div class="review-text">{{ review.text }}</div>
+      </div>
+
+      <div class="pagination">
+        <button (click)="previousPage()" [disabled]="currentPage === 1">Назад</button>
+        <span>Страница {{ currentPage }} из {{ totalPages }}</span>
+        <button (click)="nextPage()" [disabled]="currentPage === totalPages">Вперед</button>
+      </div>
+    </div>
 
   </div>
-  <div class="right-section">2</div>
+  <div class="right-section">Über edv-buchversand.de
+    Software verkaufen viele.... Allerdings die wenigsten betreuen Sie persönlich VOR, BEIM aber am wichtigsten NACH dem Kauf. Mein Team hat seit über 30 Jahren ein umfangreiches Expertenwissen mit regelmäßigen Schulungen und Kundenkontakten aufgebaut, und steht Ihnen telefonisch und per Mail jederzeit zur Verfügung.. Ihre Bewertungen sind unser täglicher Ansporn.</div>
 </div>

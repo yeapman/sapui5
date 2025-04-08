@@ -1,7 +1,14 @@
 // current-strain.component.ts
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+interface Review {
+  id: number;
+  author: string;
+  text: string;
+  rating: number;
+  date: Date;
+}
 
 @Component({
   selector: 'app-current-strain',
@@ -10,7 +17,45 @@ import { CommonModule } from '@angular/common';
   templateUrl: './current-strain.component.html',
   styleUrls: ['./current-strain.component.scss']
 })
-export class CurrentStrainComponent {
+export class CurrentStrainComponent implements OnInit {
+  currentPage = 1;
+  itemsPerPage = 5;
+  totalPages = 4; // 20 reviews / 5 per page
+  reviews: Review[] = [];
+
+  ngOnInit() {
+    this.loadReviews();
+  }
+
+
+  loadReviews() {
+    // Заглушка данных. В реальном приложении загружать с сервера
+    const mockReviews: Review[] = Array.from({length: 20}, (_, i) => ({
+      id: i + 1,
+      author: `User ${i + 1}`,
+      text: `This is review text ${i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+      rating: Math.floor(Math.random() * 5) + 1,
+      date: new Date(Date.now() - Math.random() * 1000000000)
+    }));
+
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    this.reviews = mockReviews.slice(startIndex, startIndex + this.itemsPerPage);
+  }
+
+  previousPage() {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.loadReviews();
+    }
+  }
+  nextPage() {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.loadReviews();
+    }
+  }
+
+
   strain = {
     id: '1',
     name: 'Example Strain',
