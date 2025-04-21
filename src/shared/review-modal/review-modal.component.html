@@ -1,4 +1,4 @@
-<h2 mat-dialog-title>Bewertung für Cannabis-Produkt hinterlassen</h2>
+<h2 mat-dialog-title>Bewertung für Cannabis-Produkt hinterlassen:</h2>
 <mat-dialog-content>
   <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
     <div class="rating">
@@ -11,7 +11,7 @@
       </button>
     </div>
 
-    <mat-form-field appearance="fill">
+    <mat-form-field class="give_feedback" appearance="fill">
           <textarea
             matInput
             placeholder="Ihr Kommentar (optional)"
@@ -21,7 +21,7 @@
 
     <div class="actions">
       <button mat-raised-button color="primary" type="submit">Bewertung abschicken</button>
-      <button mat-button mat-dialog-close>Abbrechen</button>
+      <button mat-button mat-dialog-close class="send_feedback">Abbrechen</button>
     </div>
   </form>
 </mat-dialog-content>

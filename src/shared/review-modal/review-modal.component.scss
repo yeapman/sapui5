@@ -81,3 +81,40 @@ button:disabled {
   background: #bdbdbd;
   cursor: not-allowed;
 }
+h2 {
+  text-align: center;
+}
+/* Стили для формы оценки */
+.rating {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.rating button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.rating mat-icon {
+  color: #ddd; /* Цвет неактивных звёзд */
+  transition: color 0.2s;
+}
+
+.rating mat-icon.active {
+  color: #ffc107; /* Жёлтый цвет для активных звёзд */
+}
+.give_feedback {
+  width: 100%;
+}
+.send_feedback {
+  color: white!important;
+  margin-left: 5px;
+}
+.mdc-button__label {
+  color: white;
+}
+.actions {
+  text-align: center;
+}

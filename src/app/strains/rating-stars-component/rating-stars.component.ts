@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './rating-stars.component.html',
-  styleUrls: ['./rating-stars.component.css']
+  styleUrls: ['./rating-stars.component.scss']
 })
 export class ReviewPageComponent {
   @Input() strainId!: string;
