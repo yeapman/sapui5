@@ -33,7 +33,7 @@
       <!-- Product List -->
       <div class="products grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
         <div class="header">2.182 Ergebnisse für deine Suche <button (click)="getStrains()">Get</button></div>
-        <div class="border p-6 rounded shadow all-product" *ngFor="let product of products | ratingFilter:selectedRating" (click)="navigateToDetail('1')">
+        <div class="border p-6 rounded shadow all-product" *ngFor="let product of products | ratingFilter:selectedRating" (click)="navigateToDetail(product)">
           <div class="text">{{product.name}}</div>
           <div class="ratings">
             <div class="flex space-x-1">

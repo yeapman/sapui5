@@ -3,6 +3,7 @@ import {Component, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {MatDialog} from '@angular/material/dialog';
 import {ReviewModalComponent} from '../../../shared/review-modal/review-modal.component';
+import {ActivatedRoute, Router} from '@angular/router';
 
 interface Review {
   id: number;
@@ -10,6 +11,19 @@ interface Review {
   text: string;
   rating: number;
   date: Date;
+}
+interface Product {
+  id: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  strain: string;
+  CBH: string;
+  THC: string;
+  country: string;
+  feedback: number;
+  genetics: string;
+  rating: string;
 }
 
 @Component({
@@ -24,12 +38,18 @@ export class CurrentStrainComponent implements OnInit {
   itemsPerPage = 5;
   totalPages = 4; // 20 reviews / 5 per page
   reviews: Review[] = [];
-
+  stateData: any;
+  product!: Product;
   ngOnInit() {
     this.loadReviews();
   }
-  constructor(private dialog: MatDialog) {
+  constructor(private dialog: MatDialog, private router: Router) {
+    const navigation = this.router.getCurrentNavigation();
+    this.product = navigation?.extras.state?.['userData'];
+    console.log(this.product, 'LALALA');
   }
+
+
 
   openReviewModal(): void {
     const dialogRef = this.dialog.open(ReviewModalComponent, {

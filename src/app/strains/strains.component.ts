@@ -33,12 +33,17 @@ export class StrainsComponent implements OnInit {
 
   ngOnInit() {
     this.productService.getProducts().subscribe(products => {
+      console.log(products);
       this.products = products;
     })
   }
 
-  navigateToDetail(id: string) {
-    this.router.navigate(['strains', id]);
+  navigateToDetail(product: any) {
+    this.router.navigate(['strains', product.id], {
+      state: {
+        userData: product
+      }
+    });
     // Или относительно текущего маршрута:
     // this.router.navigate([id], { relativeTo: this.route });
   }
