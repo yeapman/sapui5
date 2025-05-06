@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { delay, of } from 'rxjs';
+import {delay, Observable, of} from 'rxjs';
+import {HttpClient} from '@angular/common/http';
 
 export interface Strain {
   id: string;
@@ -22,6 +23,16 @@ export interface Review {
 
 @Injectable({ providedIn: 'root' })
 export class ReviewService {
+  localLink: string = 'http://localhost:3000/api/';
+
+
+  constructor(private http: HttpClient) { }
+
+
+  getAllFeedbacks(productId: string): Observable<any> {
+    return this.http.get(this.localLink + `products/${productId}/feedback`);
+  }
+
   private mockStrains: Strain[] = [
     {
       id: '1',

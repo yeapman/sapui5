@@ -6,19 +6,19 @@ import { User } from '../shared/models/user.model';
 
 @Injectable()
 export class ProductService {
-
+  localLink: string = 'http://localhost:3000/api/';
   constructor(private http: HttpClient) { }
 
   register(user: User): Observable<User> {
-    return this.http.post<User>('http://localhost:3000/api/v1/auth/email/register', user);
+    return this.http.post<User>(this.localLink + 'v1/auth/email/register', user);
   }
 
   login(credentials: { email: string; password: string }): Observable<{ token: string }> {
-    return this.http.post<{ token: string }>('http://localhost:3000/api/v1/auth/email/login', credentials);
+    return this.http.post<{ token: string }>(this.localLink + 'v1/auth/email/login', credentials);
   }
 
   getProducts(): Observable<any> {
-    return this.http.get('http://localhost:3000/api/products');
+    return this.http.get(this.localLink + 'products');
   }
 
 

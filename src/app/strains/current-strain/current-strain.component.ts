@@ -4,6 +4,9 @@ import { CommonModule } from '@angular/common';
 import {MatDialog} from '@angular/material/dialog';
 import {ReviewModalComponent} from '../../../shared/review-modal/review-modal.component';
 import {ActivatedRoute, Router} from '@angular/router';
+import {ReviewService} from '../../services/review.service';
+import {ThisReceiver} from '@angular/compiler';
+
 
 interface Review {
   id: number;
@@ -17,6 +20,7 @@ interface Product {
   name: string;
   description: string;
   imageUrl: string;
+  ratingQuantity: number;
   strain: string;
   CBH: string;
   THC: string;
@@ -38,15 +42,30 @@ export class CurrentStrainComponent implements OnInit {
   itemsPerPage = 5;
   totalPages = 4; // 20 reviews / 5 per page
   reviews: Review[] = [];
-  stateData: any;
   product!: Product;
   ngOnInit() {
     this.loadReviews();
+
+    if (!this.product) {
+      const storedProduct = sessionStorage.getItem('currentProduct');
+      this.product = storedProduct ? JSON.parse(storedProduct) : null;
+    }
+
+    if (!this.product) {
+      // Редирект или обработка отсутствия данных
+      this.router.navigate(['/error'], {
+        state: { error: 'Product data not available' }
+      });
+    }
+
   }
-  constructor(private dialog: MatDialog, private router: Router) {
+  constructor(private dialog: MatDialog, private router: Router, private service: ReviewService) {
     const navigation = this.router.getCurrentNavigation();
     this.product = navigation?.extras.state?.['userData'];
-    console.log(this.product, 'LALALA');
+    console.log(this.product);
+    if (this.product) {
+      sessionStorage.setItem('currentProduct', JSON.stringify(this.product));
+    }
   }
 
 
@@ -55,7 +74,6 @@ export class CurrentStrainComponent implements OnInit {
     const dialogRef = this.dialog.open(ReviewModalComponent, {
       width: '500px'
     });
-
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         console.log('Отзыв отправлен:', result);
@@ -77,6 +95,14 @@ export class CurrentStrainComponent implements OnInit {
 
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
     this.reviews = mockReviews.slice(startIndex, startIndex + this.itemsPerPage);
+
+   this.service.getAllFeedbacks('680f8d060256d1846664671f').subscribe(data => {
+     console.log(data);
+   })
+
+
+
+
   }
 
   previousPage() {
@@ -101,4 +127,5 @@ export class CurrentStrainComponent implements OnInit {
     effects: ['Relaxing', 'Euphoric', 'Creative'],
     reviewCount: 42
   };
+
 }
