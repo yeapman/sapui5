@@ -6,6 +6,7 @@ import {ReviewModalComponent} from '../../../shared/review-modal/review-modal.co
 import {ActivatedRoute, Router} from '@angular/router';
 import {ReviewService} from '../../services/review.service';
 import {ThisReceiver} from '@angular/compiler';
+import {Product} from '../models/strains.model';
 
 
 interface Review {
@@ -15,20 +16,20 @@ interface Review {
   rating: number;
   date: Date;
 }
-interface Product {
-  id: string;
-  name: string;
-  description: string;
-  imageUrl: string;
-  ratingQuantity: number;
-  strain: string;
-  CBH: string;
-  THC: string;
-  country: string;
-  feedback: number;
-  genetics: string;
-  rating: string;
-}
+// interface Product {
+//   id: string;
+//   name: string;
+//   description: string;
+//   imageUrl: string;
+//   ratingQuantity: number;
+//   strain: string;
+//   CBH: string;
+//   THC: string;
+//   country: string;
+//   feedback: number;
+//   genetics: string;
+//   rating: string;
+// }
 
 @Component({
   selector: 'app-current-strain',

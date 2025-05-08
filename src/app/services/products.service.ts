@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { User } from '../shared/models/user.model';
@@ -7,6 +7,7 @@ import { User } from '../shared/models/user.model';
 @Injectable()
 export class ProductService {
   localLink: string = 'http://localhost:3000/api/';
+  apiUrl: string = 'http://localhost:3000/api/' ;
   constructor(private http: HttpClient) { }
 
   register(user: User): Observable<User> {
@@ -19,6 +20,40 @@ export class ProductService {
 
   getProducts(): Observable<any> {
     return this.http.get(this.localLink + 'products');
+  }
+
+  public get<T>(url: string, params: HttpParams = new HttpParams()): Observable<T> {
+    return this.http.get<T>(`${this.apiUrl}${url}`, {
+      headers: this.headers,
+      params,
+    });
+  }
+
+  public post<T, D>(url: string, data?: D): Observable<T> {
+    return this.http.post<T>(`${this.apiUrl}${url}`, JSON.stringify(data), {
+      headers: this.headers,
+    });
+  }
+
+  public put<T, D>(url: string, data: D): Observable<T> {
+    return this.http.put<T>(`${this.apiUrl}${url}`, JSON.stringify(data), {
+      headers: this.headers,
+    });
+  }
+
+  public delete<T>(url: string): Observable<T> {
+    return this.http.delete<T>(`${this.apiUrl}${url}`, {
+      headers: this.headers,
+    });
+  }
+
+  private get headers(): HttpHeaders {
+    const headersConfig = {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    };
+
+    return new HttpHeaders(headersConfig);
   }
 
 
