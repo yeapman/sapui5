@@ -45,6 +45,7 @@ export class CurrentStrainComponent implements OnInit {
   itemsPerPage = 5;
   totalPages = 4; // 20 reviews / 5 per page
   reviews: Review[] = [];
+  allReviews: Review[] = [];
   product!: Product;
   ngOnInit() {
     this.loadReviews();
@@ -101,27 +102,31 @@ export class CurrentStrainComponent implements OnInit {
 
    this.service.getAllFeedbacks('680f8d060256d1846664671f').subscribe(data => {
      console.log(data);
-     this.reviews = data;
+     this.allReviews = data;
+     this.totalPages = Math.ceil(this.allReviews.length / this.itemsPerPage);
+     this.updateVisibleReviews();
    })
-
-
-
-
   }
 
+
+  updateVisibleReviews() {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.reviews = this.allReviews.slice(startIndex, endIndex);
+  }
   previousPage() {
     if (this.currentPage > 1) {
       this.currentPage--;
-      this.loadReviews();
-    }
-  }
-  nextPage() {
-    if (this.currentPage < this.totalPages) {
-      this.currentPage++;
-      this.loadReviews();
+      this.updateVisibleReviews(); // Просто обновляем отображаемые отзывы
     }
   }
 
+  nextPage() {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.updateVisibleReviews(); // Просто обновляем отображаемые отзывы
+    }
+  }
 
   strain = {
     id: '1',
