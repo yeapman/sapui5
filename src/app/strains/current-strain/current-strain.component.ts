@@ -49,7 +49,6 @@ export class CurrentStrainComponent implements OnInit {
   product!: Product;
   ngOnInit() {
     this.loadReviews();
-
     if (!this.product) {
       const storedProduct = sessionStorage.getItem('currentProduct');
       this.product = storedProduct ? JSON.parse(storedProduct) : null;
@@ -61,6 +60,8 @@ export class CurrentStrainComponent implements OnInit {
         state: { error: 'Product data not available' }
       });
     }
+
+    console.log(this.product, 'asdasdassad');
 
   }
   constructor(private dialog: MatDialog, private router: Router, private service: ReviewService) {
@@ -100,7 +101,7 @@ export class CurrentStrainComponent implements OnInit {
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
     // this.reviews = mockReviews.slice(startIndex, startIndex + this.itemsPerPage);
 
-   this.service.getAllFeedbacks('680f8d060256d1846664671f').subscribe(data => {
+   this.service.getAllFeedbacks(this.product.id).subscribe(data => {
      console.log(data);
      this.allReviews = data;
      this.totalPages = Math.ceil(this.allReviews.length / this.itemsPerPage);
