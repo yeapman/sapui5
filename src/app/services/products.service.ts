@@ -22,6 +22,14 @@ export class ProductService {
     return this.http.get(this.localLink + 'products');
   }
 
+  postCommentAndRating (product:any, form: any): Observable<any> {
+    return this.http.post(this.localLink + `products/${product.product.id}/review`, {
+      'rating': form.rating,
+      'currentFeedback': form.comment,
+    } );
+  }
+
+
   public get<T>(url: string, params: HttpParams = new HttpParams()): Observable<T> {
     return this.http.get<T>(`${this.apiUrl}${url}`, {
       headers: this.headers,

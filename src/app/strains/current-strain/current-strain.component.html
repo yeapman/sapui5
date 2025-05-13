@@ -29,7 +29,7 @@
 <!-- component.html -->
 <div class="current_strain">
   <div class="img-logo">
-    <img class="logo" src="assets/logo.png" alt="Логотип">
+<!--    <img class="logo" src="assets/logo.png" alt="Логотип">-->
   </div>
   <div class="content">
     <h2 class="title">{{ product.name }}</h2>
@@ -39,7 +39,7 @@
         <span *ngFor="let star of [1,2,3,4,5]" class="star">★</span>
       </div>
       <div class="bewerbung">
-        <button class="bewerbung_write" (click)="openReviewModal()">Bewertung schreiben</button>
+        <button class="bewerbung_write" (click)="openReviewModal(product)">Bewertung schreiben</button>
       </div>
     </div>
   </div>

@@ -61,8 +61,6 @@ export class CurrentStrainComponent implements OnInit {
       });
     }
 
-    console.log(this.product, 'asdasdassad');
-
   }
   constructor(private dialog: MatDialog, private router: Router, private service: ReviewService) {
     const navigation = this.router.getCurrentNavigation();
@@ -75,14 +73,15 @@ export class CurrentStrainComponent implements OnInit {
 
 
 
-  openReviewModal(): void {
+  openReviewModal(product: any): void {
     const dialogRef = this.dialog.open(ReviewModalComponent, {
-      width: '500px'
+      width: '500px',
+      data: { product }
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        console.log('Отзыв отправлен:', result);
-        // Отправка данных на сервер
+        console.log('RESSSSSSSSs', result);
+       this.loadReviews()
       }
     });
   }

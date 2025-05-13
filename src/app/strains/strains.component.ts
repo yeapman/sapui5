@@ -44,7 +44,6 @@ export class StrainsComponent implements OnInit {
 
   ngOnInit() {
     this.productService.getProducts().subscribe(products => {
-      console.log(products);
       this.products = products;
     })
   }
