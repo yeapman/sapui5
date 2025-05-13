@@ -9,27 +9,29 @@ import {ThisReceiver} from '@angular/compiler';
 import {Product} from '../models/strains.model';
 
 
-interface Review {
-  id: number;
-  author: string;
-  text: string;
-  rating: number;
-  date: Date;
-}
-// interface Product {
-//   id: string;
-//   name: string;
-//   description: string;
-//   imageUrl: string;
-//   ratingQuantity: number;
-//   strain: string;
-//   CBH: string;
-//   THC: string;
-//   country: string;
-//   feedback: number;
-//   genetics: string;
-//   rating: string;
+// interface Review {
+//   id: number;
+//   author: string;
+//   text: string;
+//   rating: number;
+//   date: Date;
 // }
+interface Review {
+  id: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  ratingQuantity: number;
+  strain: string;
+  CBH: string;
+  THC: string;
+  country: string;
+  feedback: number;
+  genetics: string;
+  createdAt: string;
+  rating: string;
+  allFeedback: string;
+}
 
 @Component({
   selector: 'app-current-strain',
@@ -86,19 +88,20 @@ export class CurrentStrainComponent implements OnInit {
 
   loadReviews() {
     // Заглушка данных. В реальном приложении загружать с сервера
-    const mockReviews: Review[] = Array.from({length: 20}, (_, i) => ({
-      id: i + 1,
-      author: `User ${i + 1}`,
-      text: `This is review text ${i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
-      rating: Math.floor(Math.random() * 5) + 1,
-      date: new Date(Date.now() - Math.random() * 1000000000)
-    }));
+    // const mockReviews: Review[] = Array.from({length: 20}, (_, i) => ({
+    //   id: i + 1,
+    //   author: `User ${i + 1}`,
+    //   text: `This is review text ${i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+    //   rating: Math.floor(Math.random() * 5) + 1,
+    //   date: new Date(Date.now() - Math.random() * 1000000000)
+    // }));
 
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
-    this.reviews = mockReviews.slice(startIndex, startIndex + this.itemsPerPage);
+    // this.reviews = mockReviews.slice(startIndex, startIndex + this.itemsPerPage);
 
    this.service.getAllFeedbacks('680f8d060256d1846664671f').subscribe(data => {
      console.log(data);
+     this.reviews = data;
    })
 
 

@@ -52,18 +52,19 @@
       <div class="review-card" *ngFor="let review of reviews">
         <div class="review-header">
           <div class="stars">
-        <span *ngFor="let star of [1,2,3,4,5]"
-              [class.filled]="star <= review.rating">★</span>
+            <ng-container *ngFor="let star of [1,2,3,4,5]">
+              <span class="star" [class.filled]="star <= +review.rating">★</span>
+            </ng-container>
           </div>
-          <span class="date">{{ review.date | date:'mediumDate' }}</span>
+          <span class="date">{{ review.createdAt | date:'mediumDate' }}</span>
         </div>
-        <div class="review-text">{{ review.text }}</div>
+        <div class="review-text">{{ review.allFeedback }}</div>
       </div>
 
       <div class="pagination">
-        <button (click)="previousPage()" [disabled]="currentPage === 1">Назад</button>
-        <span>Страница {{ currentPage }} из {{ totalPages }}</span>
-        <button (click)="nextPage()" [disabled]="currentPage === totalPages">Вперед</button>
+        <button (click)="previousPage()" [disabled]="currentPage === 1">Zurückblättern</button>
+        <span>Seite {{ currentPage }} von {{ totalPages }}</span>
+        <button (click)="nextPage()" [disabled]="currentPage === totalPages">Weiterblättern</button>
       </div>
     </div>
 
