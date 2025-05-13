@@ -2,7 +2,7 @@
   <div class="flex min-h-screen">
     <!-- Sidebar -->
     <div class="rating bg-white-800 text-white p-4 hidden md:block">
-      <h2 class="text-lg font-semibold mb-4">Rating</h2>
+      <h2 class="text-lg font-semibold mb-4">Bewertung</h2>
      <div class="rating-all">
        <div class="any" (click)="filterProducts('any')">
          <button class="Any">Any</button>
@@ -68,14 +68,13 @@
 <!--    </div>-->
 
 
-
       <div class="products grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
         <div class="header">2.182 Ergebnisse für deine Suche <button (click)="getStrains()">Get</button></div>
         <div class="border p-6 rounded shadow all-product" *ngFor="let product of (articles$ | async) ?? []  | ratingFilter:selectedRating" (click)="navigateToDetail(product)">
           <div class="text">{{product.name}}</div>
           <div class="ratings">
             <div class="flex space-x-1">
-              <div class="rating_current"><span>{{ product.rating }}</span>/5.00</div>
+              <div class="rating_current">Bewertung: <span>{{ product.averageRating }}</span>/5.00</div>
               <!--              <ng-container *ngFor="let star of [1, 2, 3, 4, 5]; let i = index">-->
               <!--                <svg-->
               <!--                  class="w-6 h-6"-->
@@ -89,9 +88,8 @@
               <!--                </svg>-->
               <!--              </ng-container>-->
             </div>
-
           </div>
-          <div class="howmuch">{{product.feedback}}</div>
+          <div class="howmuch">Anzahl der Bewertungen: {{product.reviewsCount}}</div>
           <div class="about">
             <div class="about_photo">
               <img src="/assets/images/image1.png" alt="">
