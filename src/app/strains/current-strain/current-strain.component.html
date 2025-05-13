@@ -36,7 +36,11 @@
     <div class="reviews-info">
       <span class="reviews-count">{{ product.ratingQuantity }} Bewerbungen</span>
       <div class="stars">
-        <span *ngFor="let star of [1,2,3,4,5]" class="star">★</span>
+        <ng-container *ngFor="let star of [1,2,3,4,5]; let i = index">
+  <span [ngClass]="getStarType(i + 1)">
+    ★
+  </span>
+        </ng-container>
       </div>
       <div class="bewerbung">
         <button class="bewerbung_write" (click)="openReviewModal(product)">Bewertung schreiben</button>

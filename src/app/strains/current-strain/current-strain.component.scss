@@ -155,3 +155,20 @@ button:disabled {
 .right-section {
   background-color: #F0F0F0!important;
 }
+.star {
+  color: lightgray;
+}
+.star.filled {
+  color: gold;
+}
+.full {
+  color: gold;
+}
+.half {
+  background: linear-gradient(to right, gold 50%, lightgray 50%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.empty {
+  color: lightgray;
+}

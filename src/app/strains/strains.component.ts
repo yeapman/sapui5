@@ -19,7 +19,6 @@ interface Review {
 })
 export class StrainsComponent implements OnInit {
   private readonly store = inject(Store);
-
   public readonly articles$ = this.store.select(StrainsSelectors.selectStrains) ;
 
   // products = [

@@ -47,8 +47,11 @@ export class CurrentStrainComponent implements OnInit {
   reviews: Review[] = [];
   allReviews: Review[] = [];
   product!: Product;
+  customAverageRating: number = 0;
+
   ngOnInit() {
     this.loadReviews();
+    this.averageRating();
     if (!this.product) {
       const storedProduct = sessionStorage.getItem('currentProduct');
       this.product = storedProduct ? JSON.parse(storedProduct) : null;
@@ -80,8 +83,6 @@ export class CurrentStrainComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-
-        console.log('RESSSSSSSSs', result);
        this.loadReviews()
       }
     });
@@ -102,11 +103,22 @@ export class CurrentStrainComponent implements OnInit {
     // this.reviews = mockReviews.slice(startIndex, startIndex + this.itemsPerPage);
 
    this.service.getAllFeedbacks(this.product.id).subscribe(data => {
-     console.log(data);
      this.allReviews = data;
      this.totalPages = Math.ceil(this.allReviews.length / this.itemsPerPage);
      this.updateVisibleReviews();
    })
+  }
+
+  averageRating() {
+    const total = this.allReviews.reduce((sum, review) => sum + Number(review.rating || 0), 0);
+    return this.allReviews.length ? Math.round((total / this.allReviews.length) * 10) / 10 : 0;
+  }
+
+  getStarType(index: number): 'full' | 'half' | 'empty' {
+    const rating = this.averageRating(); // например, 4.2
+    if (index <= Math.floor(rating)) return 'full';
+    if (index - rating < 1) return 'half';
+    return 'empty';
   }
 
 
@@ -114,6 +126,7 @@ export class CurrentStrainComponent implements OnInit {
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
     const endIndex = startIndex + this.itemsPerPage;
     this.reviews = this.allReviews.slice(startIndex, endIndex);
+    this.averageRating()
   }
   previousPage() {
     if (this.currentPage > 1) {
