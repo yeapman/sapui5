@@ -80,6 +80,7 @@ export class CurrentStrainComponent implements OnInit {
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
+
         console.log('RESSSSSSSSs', result);
        this.loadReviews()
       }
